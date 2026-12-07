@@ -46,6 +46,7 @@ import type {
   IncreaseContrastOptions,
   InvertOptions,
   LevelOptions,
+  LiftEdgeOptions,
   MedianFilterOptions,
   PixelateOptions,
 } from './filters/index.ts';
@@ -60,6 +61,7 @@ import {
   increaseContrast,
   invert,
   level,
+  liftEdge,
   medianFilter,
   pixelate,
   rawDirectConvolution,
@@ -1010,6 +1012,18 @@ export class Image {
   public gaussianBlur(options: GaussianBlurOptions): Image {
     return gaussianBlur(this, options);
   }
+
+  /**
+   * Lift the soft edges of the image back into sharp relief. The image is
+   * blurred with the given Gaussian options and the high-frequency detail is
+   * added back: `lifted = 2 * original - blurred`.
+   * @param options - Gaussian blur options used to estimate the soft edges.
+   * @returns The edge-lifted image.
+   */
+  public liftEdge(options: LiftEdgeOptions): Image {
+    return liftEdge(this, options);
+  }
+
   /**
    * Flip the image.
    * @param options - Flip options.
